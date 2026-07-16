@@ -1,20 +1,56 @@
 // This file is part of www.nand2tetris.org
 // and the book "The Elements of Computing Systems"
 // by Nisan and Schocken, MIT Press.
-// File name: projects/01/Mux4Way16.hdl
-
+// File name: projects/1/Mux4Way16.hdl
 /**
  * 4-way 16-bit multiplexor:
- * out = a if sel == 00
- *       b if sel == 01
- *       c if sel == 10
- *       d if sel == 11
+ * out = a if sel = 00
+ *       b if sel = 01
+ *       c if sel = 10
+ *       d if sel = 11
  */
-
 CHIP Mux4Way16 {
     IN a[16], b[16], c[16], d[16], sel[2];
     OUT out[16];
-
+    
     PARTS:
-    // Put your code here:
+    /* solution 1 */
+    Mux16(a = a, b = b, sel = sel[0], out = m1);
+    Mux16(a = c, b = d, sel = sel[0], out = m2);
+    Mux16(a = m1, b = m2, sel = sel[1], out = out);
+
+    /* solution 2 based on the boolean algebric equaiton
+
+    Not(in = sel[0] , out = notsel0);
+    Not(in = sel[1] , out = notsel1);
+    And(a = notsel0, b = notsel1, out = sm1);
+    And16(a = a, b[0] = sm1, b[1] = sm1, b[2] = sm1,
+    b[3] = sm1, b[4] = sm1, b[5] = sm1, b[6] = sm1, b[7] = sm1,
+    b[8] = sm1, b[9] = sm1, b[10] = sm1, b[11] = sm1, b[12] = sm1,
+    b[13] = sm1, b[14] = sm1, b[15] = sm1, out = p1);
+
+    And(a = sel[0], b = notsel1, out = sm2);
+    And16(a = b, b[0] = sm2, b[1] = sm2, b[2] = sm2,
+    b[3] = sm2, b[4] = sm2, b[5] = sm2, b[6] = sm2, b[7] = sm2,
+    b[8] = sm2, b[9] = sm2, b[10] = sm2, b[11] = sm2, b[12] = sm2,
+    b[13] = sm2, b[14] = sm2, b[15] = sm2, out = p2);
+
+    And(a = notsel0, b = sel[1], out = sm3);
+    And16(a = c, b[0] = sm3, b[1] = sm3, b[2] = sm3,
+    b[3] = sm3, b[4] = sm3, b[5] = sm3, b[6] = sm3, b[7] = sm3,
+    b[8] = sm3, b[9] = sm3, b[10] = sm3, b[11] = sm3, b[12] = sm3,
+    b[13] = sm3, b[14] = sm3, b[15] = sm3, out = p3);
+
+    And(a = sel[0], b = sel[1], out = sm4);
+    And16(a = d, b[0] = sm4, b[1] = sm4, b[2] = sm4,
+    b[3] = sm4, b[4] = sm4, b[5] = sm4, b[6] = sm4, b[7] = sm4,
+    b[8] = sm4, b[9] = sm4, b[10] = sm4, b[11] = sm4, b[12] = sm4,
+    b[13] = sm4, b[14] = sm4, b[15] = sm4, out = p4);
+
+    Or16(a = p1, b = p2, out = sum1);
+    Or16(a = p3, b = p4, out = sum2);
+    Or16(a = sum1, b = sum2, out = out);
+
+    */
+
 }
