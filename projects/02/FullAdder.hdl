@@ -1,17 +1,38 @@
 // This file is part of www.nand2tetris.org
 // and the book "The Elements of Computing Systems"
 // by Nisan and Schocken, MIT Press.
-// File name: projects/02/FullAdder.hdl
-
+// File name: projects/2/FullAdder.hdl
 /**
  * Computes the sum of three bits.
  */
-
 CHIP FullAdder {
     IN a, b, c;  // 1-bit inputs
     OUT sum,     // Right bit of a + b + c
         carry;   // Left bit of a + b + c
 
     PARTS:
-    // Put you code here:
+
+    /* solution 1 using two half adders and a xor for final carry
+    It is known from the truth table that the final carry calculation will be 
+    a sum value which won't go beyond 1
+    HalfAdder(a= a, b= b, sum= s1, carry= c1);
+    HalfAdder(a= s1, b= c, sum= sum, carry= c2);
+    Xor(a= c1, b= c2, out= carry);
+    */
+
+    Xor(a= a, b= b, out= xor1);
+    And(a= xor1, b= c, out= p1);
+    And(a= a, b= b, out= p2);
+    Or(a= p1, b= p2, out= carry);
+
+    Not(in = c, out = cbar);
+    And(a= cbar, b = xor1, out = sp2);
+    Not(in= b, out= bbar);
+    Not(in= a, out= abar);
+    And(a= a, b= b, out= ab);
+    And(a = abar, b = bbar, out=pro1);
+    Or(a= ab, b= pro1, out= sum1);
+    And(a= c, b= sum1, out= sp1);
+    Or(a = sp1, b = sp2, out = sum);
+
 }
